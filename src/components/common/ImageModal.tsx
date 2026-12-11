@@ -323,7 +323,7 @@ const ImageModalContent: FC<ImageModalProps> = ({ image, onClose }) => {
               src={timelapseUrl}
               poster={resolvedImageSrc}
               autoPlay={!reduceMotion}
-              controls={reduceMotion}
+              controls
               muted
               loop
               playsInline

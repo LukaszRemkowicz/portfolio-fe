@@ -331,7 +331,7 @@ describe('ImageModal Lightbox', () => {
     expect(() => renderModal(noPk)).not.toThrow();
   });
 
-  it('renders a muted looping video with poster when timelapse_url is set', () => {
+  it('renders a muted looping video player with poster when timelapse_url is set', () => {
     renderModal({ ...mockImage, timelapse_url: 'https://m.test/t.mp4' });
     const video = screen.getByLabelText('Test Image') as HTMLVideoElement;
     expect(video.tagName).toBe('VIDEO');
@@ -339,7 +339,9 @@ describe('ImageModal Lightbox', () => {
     expect(video.getAttribute('poster')).toBe('test.jpg');
     expect(video.muted).toBe(true);
     expect(video.loop).toBe(true);
-    expect(video.controls).toBe(false);
+    expect(video.controls).toBe(true);
+    expect(video.autoplay).toBe(true);
+    expect(video.getAttribute('controlslist')).toBeNull();
     expect(screen.queryByAltText('Test Image')).toBeNull();
   });
 
@@ -349,7 +351,7 @@ describe('ImageModal Lightbox', () => {
     expect(screen.getByAltText('Test Image')).toBeInTheDocument();
   });
 
-  it('shows controls and no autoplay under prefers-reduced-motion', () => {
+  it('does not autoplay under prefers-reduced-motion', () => {
     const mm = jest.fn().mockReturnValue({ matches: true });
     const orig = window.matchMedia;
     window.matchMedia = mm as unknown as typeof window.matchMedia;
