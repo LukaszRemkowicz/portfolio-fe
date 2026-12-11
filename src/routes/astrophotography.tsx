@@ -8,7 +8,10 @@ import { APP_ROUTES } from '../api/constants';
 import { NotFoundError } from '../api/errors';
 import NotFoundPage from '../components/NotFoundPage';
 import { fetchAstroImages, fetchCategories, fetchTags } from '../api/services';
-import { ASTRO_GALLERY_PAGE_SIZE } from '../hooks/useAstroImages';
+import {
+  ASTRO_GALLERY_PAGE_SIZE,
+  getNextPageNumber,
+} from '../hooks/useAstroImages';
 import {
   createLoaderQueryClient,
   createLoaderRequestContext,
@@ -60,6 +63,8 @@ export async function loader({ request, context }: Route.LoaderArgs) {
           },
           client
         ),
+      getNextPageParam: lastPage =>
+        selectedPage ? undefined : getNextPageNumber(lastPage.next),
     }),
   ]);
 

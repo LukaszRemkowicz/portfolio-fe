@@ -22,6 +22,13 @@ describe('buildCsp', () => {
     expect(img).toContain('https://static.xx.fbcdn.net');
   });
 
+  it('allows timelapse video from the media host in media-src', () => {
+    const policy = buildCsp({ nonce: 'N', gaEnabled: false }).policy;
+    expect(policy.split('; ')).toContain(
+      'media-src https://media.lukaszremkowicz.com'
+    );
+  });
+
   it('adds GA hosts only when GA is on', () => {
     expect(buildCsp({ nonce: 'N', gaEnabled: false }).policy).not.toContain(
       'google'

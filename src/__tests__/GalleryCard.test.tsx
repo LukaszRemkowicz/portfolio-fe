@@ -36,6 +36,20 @@ describe('GalleryCard markup', () => {
     expect(onClick).toHaveBeenCalledWith(item);
   });
 
+  it('shows the Timelapse badge only when timelapse_url is set', () => {
+    const { rerender } = render(
+      <GalleryCard item={item} onClick={jest.fn()} />
+    );
+    expect(screen.queryByText('Timelapse')).toBeNull();
+    rerender(
+      <GalleryCard
+        item={{ ...item, timelapse_url: 'https://m.test/t.mp4' }}
+        onClick={jest.fn()}
+      />
+    );
+    expect(screen.getByText('Timelapse')).toBeInTheDocument();
+  });
+
   it('shows the NEW badge only for recent items, after mount', () => {
     const { rerender } = render(
       <GalleryCard item={item} onClick={jest.fn()} />
