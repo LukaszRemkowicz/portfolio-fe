@@ -7,7 +7,7 @@ export const ASTRO_GALLERY_PAGE_SIZE = 15;
 // Backend page-size ceiling; `?limit=` from the URL is capped to it.
 export const ASTRO_GALLERY_MAX_LIMIT = 48;
 
-const getNextPageNumber = (
+export const getNextPageNumber = (
   nextUrl: string | null | undefined
 ): number | undefined => {
   if (!nextUrl) {

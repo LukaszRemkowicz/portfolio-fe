@@ -130,15 +130,10 @@ export interface ValidationErrors {
   message?: string[];
 }
 export type SubmitStatus =
-  | 'success'
-  | 'validation_error'
-  | 'rate_limited'
-  | 'error'
-  | null;
+  'success' | 'validation_error' | 'rate_limited' | 'error' | null;
 
 export type PriceTag =
-  | { type: 'free' }
-  | { type: 'paid'; amount: string; currency: string };
+  { type: 'free' } | { type: 'paid'; amount: string; currency: string };
 
 export interface Project {
   id: string;
