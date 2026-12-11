@@ -65,6 +65,7 @@ export interface AstroImage {
   url?: string;
   fallback_image?: ImageVariantCandidate | null;
   variants?: ImageVariantsByRole;
+  timelapse_url?: string | null;
   tags?: Tag[];
   name: string;
   description: string;
@@ -129,15 +130,10 @@ export interface ValidationErrors {
   message?: string[];
 }
 export type SubmitStatus =
-  | 'success'
-  | 'validation_error'
-  | 'rate_limited'
-  | 'error'
-  | null;
+  'success' | 'validation_error' | 'rate_limited' | 'error' | null;
 
 export type PriceTag =
-  | { type: 'free' }
-  | { type: 'paid'; amount: string; currency: string };
+  { type: 'free' } | { type: 'paid'; amount: string; currency: string };
 
 export interface Project {
   id: string;

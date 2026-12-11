@@ -1,4 +1,5 @@
 import { QueryClient } from '@tanstack/react-query';
+import type { FetchInfiniteQueryOptions } from '@tanstack/react-query';
 import { createApiClient } from '../api/api';
 import { createServerI18n } from '../i18n.server';
 import { logWarning, toErrorPayload } from '../server/logging';
@@ -55,9 +56,15 @@ export async function prefetchQuerySafely(
   }
 }
 
-export async function prefetchInfiniteQuerySafely(
+export async function prefetchInfiniteQuerySafely<TQueryFnData, TPageParam>(
   queryClient: QueryClient,
-  options: Parameters<QueryClient['prefetchInfiniteQuery']>[0]
+  options: FetchInfiniteQueryOptions<
+    TQueryFnData,
+    Error,
+    TQueryFnData,
+    readonly unknown[],
+    TPageParam
+  >
 ) {
   try {
     await queryClient.prefetchInfiniteQuery(options);

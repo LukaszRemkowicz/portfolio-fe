@@ -73,6 +73,11 @@ const GalleryCard = memo(
           aria-label={t('a11y.viewDetails', { name: item.name })}
         />
         {isNew && <div className={styles.newBadge}>{t('common.newBadge')}</div>}
+        {item.timelapse_url && (
+          <div className={styles.timelapseBadge}>
+            {t('common.timelapseBadge')}
+          </div>
+        )}
         <div className={styles.imageWrapper} aria-hidden='true'>
           <div
             className={`${styles.placeholder} ${isLoaded ? styles.hide : ''}`}

@@ -1,19 +1,22 @@
-import React from 'react';
+import React, { useSyncExternalStore } from 'react';
 
 interface ClientOnlyProps {
   children: React.ReactNode;
   fallback?: React.ReactNode;
 }
 
+const subscribeNoop = () => () => undefined;
+
 const ClientOnly: React.FC<ClientOnlyProps> = ({
   children,
   fallback = null,
 }) => {
-  const [mounted, setMounted] = React.useState(false);
-
-  React.useEffect(() => {
-    setMounted(true);
-  }, []);
+  // False on the server and during hydration, true afterwards.
+  const mounted = useSyncExternalStore(
+    subscribeNoop,
+    () => true,
+    () => false
+  );
 
   return mounted ? <>{children}</> : <>{fallback}</>;
 };

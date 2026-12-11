@@ -109,6 +109,7 @@ jest.mock('react-i18next', () => ({
         'common.noImagesHint':
           'Try selecting a different category or tag to see more images.',
         'common.newBadge': 'NEW!',
+        'common.timelapseBadge': 'Timelapse',
         'errors.title': 'Something went wrong',
         'errors.message':
           'A celestial anomaly has occurred. Please try refreshing the page.',

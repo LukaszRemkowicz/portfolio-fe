@@ -343,11 +343,9 @@ const AstroGallery: React.FC = () => {
 
   const closeModal = (): void => {
     const returnToGallery = location.state?.returnToGallery as
-      | GalleryReturnLocation
-      | undefined;
+      GalleryReturnLocation | undefined;
     const backgroundLocation = location.state?.backgroundLocation as
-      | { pathname?: string; search?: string; hash?: string }
-      | undefined;
+      { pathname?: string; search?: string; hash?: string } | undefined;
 
     if (returnToGallery?.pathname) {
       navigate(

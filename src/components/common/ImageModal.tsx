@@ -294,6 +294,11 @@ const ImageModalContent: FC<ImageModalProps> = ({ image, onClose }) => {
 
   if (!image) return null;
 
+  const timelapseUrl = activeImageDetail?.timelapse_url || image.timelapse_url;
+  const reduceMotion =
+    typeof window !== 'undefined' &&
+    !!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+
   // Prevent SSR crash: document.body is not available during server rendering.
   if (typeof window === 'undefined' || !isClient) return null;
 
@@ -313,26 +318,44 @@ const ImageModalContent: FC<ImageModalProps> = ({ image, onClose }) => {
         </button>
 
         <div className={styles.imageWrapper}>
-          <ImageWithFallback
-            src={resolvedImageSrc}
-            fallbackOnEmptySrc={false}
-            alt={image.name}
-            className={styles.modalImage}
-            onClick={() => {
-              if (image.process !== false) {
-                setIsFullRes(true);
+          {timelapseUrl ? (
+            <video
+              src={timelapseUrl}
+              poster={resolvedImageSrc}
+              autoPlay={!reduceMotion}
+              controls
+              muted
+              loop
+              playsInline
+              preload='metadata'
+              aria-label={image.name}
+              className={styles.modalImage}
+              style={{ cursor: 'default' }}
+            />
+          ) : (
+            <ImageWithFallback
+              src={resolvedImageSrc}
+              fallbackOnEmptySrc={false}
+              alt={image.name}
+              className={styles.modalImage}
+              onClick={() => {
+                if (image.process !== false) {
+                  setIsFullRes(true);
+                }
+              }}
+              style={{
+                cursor: image.process !== false ? 'zoom-in' : 'default',
+              }}
+              title={
+                image.process !== false
+                  ? 'Click to view full resolution'
+                  : undefined
               }
-            }}
-            style={{ cursor: image.process !== false ? 'zoom-in' : 'default' }}
-            title={
-              image.process !== false
-                ? 'Click to view full resolution'
-                : undefined
-            }
-            draggable='false'
-            onContextMenu={e => e.preventDefault()}
-          />
-          {fullImageLoadFailed && (
+              draggable='false'
+              onContextMenu={e => e.preventDefault()}
+            />
+          )}
+          {fullImageLoadFailed && !timelapseUrl && (
             <p className={styles.imageStatusMessage} role='status'>
               Could not load full image. Showing thumbnail instead.
             </p>

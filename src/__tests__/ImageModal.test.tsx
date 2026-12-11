@@ -330,4 +330,38 @@ describe('ImageModal Lightbox', () => {
     const noPk = { ...mockImage, pk: undefined } as unknown as AstroImage;
     expect(() => renderModal(noPk)).not.toThrow();
   });
+
+  it('renders a muted looping video player with poster when timelapse_url is set', () => {
+    renderModal({ ...mockImage, timelapse_url: 'https://m.test/t.mp4' });
+    const video = screen.getByLabelText('Test Image') as HTMLVideoElement;
+    expect(video.tagName).toBe('VIDEO');
+    expect(video.getAttribute('src')).toBe('https://m.test/t.mp4');
+    expect(video.getAttribute('poster')).toBe('test.jpg');
+    expect(video.muted).toBe(true);
+    expect(video.loop).toBe(true);
+    expect(video.controls).toBe(true);
+    expect(video.autoplay).toBe(true);
+    expect(video.getAttribute('controlslist')).toBeNull();
+    expect(screen.queryByAltText('Test Image')).toBeNull();
+  });
+
+  it('renders an image, not a video, when timelapse_url is null', () => {
+    const { baseElement } = renderModal({ ...mockImage, timelapse_url: null });
+    expect(baseElement.querySelector('video')).toBeNull();
+    expect(screen.getByAltText('Test Image')).toBeInTheDocument();
+  });
+
+  it('does not autoplay under prefers-reduced-motion', () => {
+    const mm = jest.fn().mockReturnValue({ matches: true });
+    const orig = window.matchMedia;
+    window.matchMedia = mm as unknown as typeof window.matchMedia;
+    const { baseElement } = renderModal({
+      ...mockImage,
+      timelapse_url: 'https://m.test/t.mp4',
+    });
+    const video = baseElement.querySelector('video')!;
+    expect(video.controls).toBe(true);
+    expect(video.autoplay).toBe(false);
+    window.matchMedia = orig;
+  });
 });
