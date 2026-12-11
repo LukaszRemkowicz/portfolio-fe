@@ -43,7 +43,8 @@
     "loadingMore": "Loading more...",
     "noImagesFound": "No images found for this filter.",
     "noImagesHint": "Try selecting a different category or tag to see more images.",
-    "newBadge": "NEW!"
+    "newBadge": "NEW!",
+    "timelapseBadge": "Timelapse"
   },
   "programming": {
     "title": "Project Archive",

@@ -43,7 +43,8 @@
     "loadingMore": "Ładowanie kolejnych...",
     "noImagesFound": "Nie znaleziono zdjęć dla tego filtra.",
     "noImagesHint": "Spróbuj wybrać inną kategorię lub tag, aby zobaczyć więcej zdjęć.",
-    "newBadge": "NOWE!"
+    "newBadge": "NOWE!",
+    "timelapseBadge": "Timelapse"
   },
   "programming": {
     "title": "Archiwum Projektów",

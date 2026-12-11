@@ -65,6 +65,7 @@ export interface AstroImage {
   url?: string;
   fallback_image?: ImageVariantCandidate | null;
   variants?: ImageVariantsByRole;
+  timelapse_url?: string | null;
   tags?: Tag[];
   name: string;
   description: string;

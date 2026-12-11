@@ -51,7 +51,7 @@ export function buildCsp({ nonce, gaEnabled, sentryDsn }: CspOptions): {
     `manifest-src 'self'`,
     `worker-src 'self'`,
     `frame-src 'none'`,
-    `media-src 'none'`,
+    `media-src ${media}`,
     `object-src 'none'`,
     `base-uri 'self'`,
     `form-action 'self'`,
