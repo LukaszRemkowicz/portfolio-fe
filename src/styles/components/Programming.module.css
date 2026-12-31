@@ -45,12 +45,17 @@
   color: #f8fafc;
 }
 
-/* Flex, not grid, so a lone card or a partial last row sits centered. */
+/* Flex, not grid, so one or two cards alone sit centered. */
 .grid {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
   gap: 2.5rem;
+}
+
+/* Three cards fill a row at every width, so any row below starts on the left. */
+.grid:has(> :nth-child(3)) {
+  justify-content: flex-start;
 }
 
 .grid > * {
