@@ -1,6 +1,6 @@
 {
   "name": "portfolio",
-  "version": "2.24.0",
+  "version": "2.24.1",
   "description": "Portfolio landing page with astrophotography gallery, built with React, TypeScript, and Vite. Features TanStack Query, PWA support, advanced caching, and SEO optimization.",
   "private": true,
   "type": "module",
@@ -74,16 +74,18 @@
     "wrangler": "4.173.1"
   },
   "overrides": {
-    "glob": "^14.0.3",
+    "glob": "^15.0.20",
     "test-exclude": "^7.0.1",
     "istanbul-lib-instrument": "^6.0.3",
     "qs": "^6.15.0",
-    "minimatch": "^11.0.4",
+    "minimatch": "^11.0.31",
     "serialize-javascript": "^7.1.4",
-    "js-yaml": "4.3.2",
+    "js-yaml": "4.3.3",
     "undici": "7.30.1",
     "postcss": "8.5.32",
-    "brace-expansion": "5.0.12"
+    "brace-expansion": "5.0.12",
+    "parse5": "^8.1.1",
+    "ws": "^8.23.4"
   },
   "browserslist": [
     "last 2 versions",
